@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Featured Product Images</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .product { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        canvas { border: 1px solid #ccc; margin: 10px; }
+        .download-btn { margin: 10px; padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Featured Product Images Generator</h1>
+    <p>Click the download button for each product to save the image:</p>
+    
+    <div id="products"></div>
+
+    <script>
+        const featuredProducts = [
+            { name: 'iPhone 15 Pro', filename: 'iphone15pro.jpg', emoji: '📱', color: '#007AFF' },
+            { name: 'Samsung Galaxy S24', filename: 'samsung-galaxy-s24.jpg', emoji: '📱', color: '#1f2937' },
+            { name: 'Nike Air Max', filename: 'nike-air-max.jpg', emoji: '👟', color: '#FF6B35' },
+            { name: 'Sony WH-1000XM5', filename: 'sony-headphones.jpg', emoji: '🎧', color: '#000000' },
+            { name: 'HyperX Cloud III Gaming Headset', filename: 'hyperx-headset.jpg', emoji: '🎮', color: '#FF0000' },
+            { name: 'boAt Stone Arc Pro Plus Portable Bluetooth Speaker', filename: 'boat-speaker.jpg', emoji: '🔊', color: '#0066CC' },
+            { name: 'Apple Watch SE 3 GPS Aluminium Case with Sport Band', filename: 'apple-watch-se3.jpg', emoji: '⌚', color: '#007AFF' },
+            { name: 'Samsung 65 Inch 4K Ultra HD OLED Smart TV', filename: 'samsung-tv-65.jpg', emoji: '📺', color: '#1f2937' }
+        ];
+
+        const container = document.getElementById('products');
+        
+        featuredProducts.forEach((product, index) => {
+            const canvas = document.createElement('canvas');
+            canvas.width = 400;
+            canvas.height = 400;
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, 400, 400);
+            gradient.addColorStop(0, '#f8fafc');
+            gradient.addColorStop(1, '#e2e8f0');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 400, 400);
+            
+            // Border
+            ctx.strokeStyle = product.color;
+            ctx.lineWidth = 4;
+            ctx.strokeRect(0, 0, 400, 400);
+            
+            // Product name
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 18px Arial';
+            ctx.textAlign = 'center';
+            const words = product.name.split(' ');
+            let y = 80;
+            words.forEach(word => {
+                ctx.fillText(word, 200, y);
+                y += 25;
+            });
+            
+            // Icon
+            ctx.fillStyle = product.color;
+            ctx.font = '120px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(product.emoji, 200, 250);
+            
+            // Brand/Type
+            ctx.fillStyle = '#64748b';
+            ctx.font = '14px Arial';
+            ctx.fillText('Featured Product', 200, 320);
+            
+            // Create download button
+            const div = document.createElement('div');
+            div.className = 'product';
+            
+            const title = document.createElement('h3');
+            title.textContent = product.name;
+            div.appendChild(title);
+            
+            div.appendChild(canvas);
+            
+            const downloadBtn = document.createElement('button');
+            downloadBtn.className = 'download-btn';
+            downloadBtn.textContent = `Download ${product.filename}`;
+            downloadBtn.onclick = () => {
+                const link = document.createElement('a');
+                link.download = product.filename;
+                link.href = canvas.toDataURL('image/jpeg', 0.9);
+                link.click();
+            };
+            div.appendChild(downloadBtn);
+            
+            container.appendChild(div);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Product Placeholders</title>
+</head>
+<body>
+    <h1>Product Image Placeholders</h1>
+    <p>This page generates placeholder images for all products. Right-click and save each image:</p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 20px;">
+        <!-- Product placeholders will be generated here -->
+    </div>
+
+    <script>
+        const products = [
+            'iphone15pro.jpg', 'samsung-galaxy-s24.jpg', 'macbook-air-m3.jpg', 'nike-air-max.jpg',
+            'adidas-tshirt.jpg', 'sony-headphones.jpg', 'kitchen-mixer.jpg', 'fitness-tracker.jpg',
+            'hyperx-headset.jpg', 'wireless-mouse.jpg', 'boat-speaker.jpg', 'apple-watch-se3.jpg', 'samsung-tv-65.jpg'
+        ];
+
+        const container = document.querySelector('div');
+        
+        products.forEach((filename, index) => {
+            const canvas = document.createElement('canvas');
+            canvas.width = 400;
+            canvas.height = 400;
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, 400, 400);
+            
+            // Border
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(0, 0, 400, 400);
+            
+            // Product name
+            ctx.fillStyle = '#475569';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(filename.replace('.jpg', '').replace('-', ' '), 200, 50);
+            
+            // Icon placeholder
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '80px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('📦', 200, 200);
+            
+            // Instructions
+            ctx.fillStyle = '#64748b';
+            ctx.font = '14px Arial';
+            ctx.fillText('Click to download', 200, 350);
+            
+            const div = document.createElement('div');
+            div.style.textAlign = 'center';
+            
+            const img = document.createElement('img');
+            img.src = canvas.toDataURL();
+            img.style.border = '1px solid #e2e8f0';
+            img.style.borderRadius = '8px';
+            img.style.cursor = 'pointer';
+            
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL();
+            link.appendChild(img);
+            
+            div.appendChild(link);
+            container.appendChild(div);
+        });
+    </script>
+</body>
+</html>
